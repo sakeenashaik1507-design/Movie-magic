@@ -1,0 +1,303 @@
+/* General Styling */
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* Header */
+header {
+    background: #222;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo {
+    color: red;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+/* Home Section */
+.hero {
+    text-align: center;
+    padding: 70px 10px;
+    background: linear-gradient(#550000, #111);
+}
+
+h1 {
+    font-size: 40px;
+}
+
+/* Buttons */
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Movies Section */
+.movies {
+    padding: 25px;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: #252525;
+    padding: 20px;
+    width: 180px;
+    border-radius: 10px;
+}
+
+.poster {
+    background: #550000;
+    padding: 50px 10px;
+    font-size: 35px;
+}
+
+/* Input Fields */
+input {
+    padding: 12px;
+    width: 70%;
+    max-width: 350px;
+}
+
+/* Footer */
+footer {
+    background: #222;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Login and Register */
+.login-box {
+    background: #1c1c1c;
+    color: white;
+    width: 300px;
+    margin: 30px auto;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.login-box input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+.login-box button {
+    background: red;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Movie Details */
+.movie-details {
+    display: none;
+    background: #1c1c1c;
+    color: white;
+    padding: 25px;
+    margin: 30px auto;
+    width: 80%;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.movie-details h2 {
+    color: #ff4444;
+}
+
+.movie-details button {
+    background: red;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Theatre Selection */
+#theatreSection select,
+#theatreSection input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px;
+    border-radius: 5px;
+    border: none;
+    background: white;
+    color: black;
+}
+
+#theatreSection label {
+    color: white;
+    display: block;
+    margin-top: 10px;
+}
+
+#theatreSection button {
+    background: red;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Seat Selection */
+.seat-container {
+    display: grid;
+    grid-template-columns: repeat(5, 45px);
+    gap: 12px;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.seat {
+    background: #16834a;
+    color: white;
+    padding: 10px 3px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.seat.selected {
+    background: red;
+}
+
+.seat.booked {
+    background: #333;
+    cursor: not-allowed;
+}
+
+.screen {
+    background: white;
+    color: black;
+    padding: 8px;
+    margin: 20px auto;
+    width: 75%;
+    border-radius: 50%;
+    text-align: center;
+}
+
+#seatSection p,
+#seatSection h3 {
+    color: white;
+}
+
+/* Booking Confirmation */
+#confirmationSection {
+    border: 2px solid red;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+#confirmationSection h2 {
+    color: #ff4444;
+}
+
+#confirmationSection h3 {
+    color: #ff5555;
+}
+
+#confirmationSection p {
+    color: white;
+    padding: 5px;
+}
+
+/* Print Ticket */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #confirmationSection,
+    #confirmationSection * {
+        visibility: visible;
+    }
+
+    #confirmationSection {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 90%;
+        background: white;
+        color: black;
+    }
+
+    #confirmationSection p {
+        color: black;
+    }
+}
+
+/* Admin Dashboard */
+#adminSection {
+    display: none;
+    background: #1c1c1c;
+    color: white;
+    padding: 25px;
+    margin: 30px auto;
+    width: 85%;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#adminSection input {
+    display: block;
+    width: 90%;
+    padding: 12px;
+    margin: 12px auto;
+    border: none;
+    border-radius: 5px;
+}
+
+#adminSection button {
+    background: red;
+    color: white;
+    padding: 10px 20px;
+    margin: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* Available seats - Green */
+.seat:not(.selected):not(.booked) {
+    background: #16834a !important;
+}
+
+/* Selected seats - Red */
+.seat.selected {
+    background: red !important;
+}
+
+/* Booked seats - Grey */
+.seat.booked {
+    background: #555 !important;
+    cursor: not-allowed;
+}

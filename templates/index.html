@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Movie Magic</title>
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial;
+    margin: 0;
+}
+header {
+    background: #222;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+.logo {
+    color: red;
+    font-size: 25px;
+    font-weight: bold;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+.hero {
+    text-align: center;
+    padding: 70px 10px;
+    background: linear-gradient(#550000,#111);
+}
+h1 {
+    font-size: 40px;
+}
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.movies {
+    padding: 25px;
+    text-align: center;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.card {
+    background: #252525;
+    padding: 20px;
+    width: 180px;
+    border-radius: 10px;
+}
+.poster {
+    background: #550000;
+    padding: 50px 10px;
+    font-size: 35px;
+}
+input {
+    padding: 12px;
+    width: 70%;
+    max-width: 350px;
+}
+footer {
+    background: #222;
+    padding: 20px;
+    text-align: center;
+}
+.login-box {
+  background: #1c1c1c;
+  color: white;
+  width: 300px;
+  margin: 30px auto;
+  padding: 25px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.login-box input {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+}
+
+.login-box button {
+  background: red;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.movie-details {
+  display: none;
+  background: #1c1c1c;
+  color: white;
+  padding: 25px;
+  margin: 30px auto;
+  width: 80%;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.movie-details h2 {
+  color: #ff4444;
+}
+
+.movie-details button {
+  background: red;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#theatreSection select,
+#theatreSection input {
+  width: 90%;
+  padding: 12px;
+  margin: 8px;
+  border-radius: 5px;
+  border: none;
+  background: white;
+  color: black;
+}
+
+#theatreSection label {
+  color: white;
+  display: block;
+  margin-top: 10px;
+}
+
+#theatreSection button {
+  background: red;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.seat-container {
+  display: grid;
+  grid-template-columns: repeat(5, 45px);
+  gap: 12px;
+  justify-content: center;
+  margin: 25px 0;
+}
+.seat {
+    background: #16834a !important;
+    color: white;
+    padding: 10px 3px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.seat.selected {
+    background: red !important;
+}
+
+.seat.booked {
+    background: #333 !important;
+    cursor: not-allowed;
+}
+
+.screen {
+  background: white;
+  color: black;
+  padding: 8px;
+  margin: 20px auto;
+  width: 75%;
+  border-radius: 50%;
+  text-align: center;
+}
+
+#seatSection p,
+#seatSection h3 {
+  color: white;
+}
+#confirmationSection {
+  border: 2px solid red;
+  max-width: 450px;
+  margin: 30px auto;
+  padding: 25px;
+  text-align: center;
+}
+
+#confirmationSection h2 {
+  color: #ff4444;
+}
+
+#confirmationSection h3 {
+  color: #ff5555;
+}
+
+#confirmationSection p {
+  color: white;
+  padding: 5px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #confirmationSection,
+  #confirmationSection * {
+    visibility: visible;
+  }
+
+  #confirmationSection {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 90%;
+    background: white;
+    color: black;
+  }
+
+  #confirmationSection p {
+    color: black;
+  }
+}
+#adminSection {
+  display: none;
+  background: #1c1c1c;
+  color: white;
+  padding: 25px;
+  margin: 30px auto;
+  width: 85%;
+  border-radius: 12px;
+  text-align: center;
+}
+
+#adminSection input {
+  display: block;
+  width: 90%;
+  padding: 12px;
+  margin: 12px auto;
+  border: none;
+  border-radius: 5px;
+}
+
+#adminSection button {
+  background: red;
+  color: white;
+  padding: 10px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.admin-movie {
+  background: #303030;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🎬 Movie Magic</div>
+<nav>
+<a href="#login">Login</a>
+<a href="#home">Home</a>
+<a href="#movies">Movies</a>
+<a href="#adminSection" onclick="showAdmin()">Admin</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Welcome to Movie Magic</h1>
+<p>Book Your Favourite Movies Anytime!</p>
+<button onclick="document.getElementById('movies').scrollIntoView()">
+Explore Movies
+</button>
+</section>
+
+<section class="movies" id="movies">
+<h2>Popular Movies</h2>
+
+<input id="search" placeholder="Search Movies..."
+oninput="searchMovies()">
+
+<div class="container" id="list">
+
+<div class="card">
+<div class="poster">🎥</div>
+<h3>Avatar</h3>
+<p>Action | Adventure</p>
+<button onclick="book('Avatar')">Book Now</button>
+</div>
+
+<div class="card">
+<div class="poster">🍿</div>
+<h3>Inception</h3>
+<p>Sci-Fi | Thriller</p>
+<button onclick="book('Inception')">Book Now</button>
+</div>
+
+<div class="card">
+<div class="poster">🎭</div>
+<h3>Interstellar</h3>
+<p>Sci-Fi | Drama</p>
+<button onclick="book('Interstellar')">Book Now</button>
+</div>
+
+<div class="card">
+<div class="poster">🎬</div>
+<h3>Joker</h3>
+<p>Drama | Thriller</p>
+<button onclick="book('Joker')">Book Now</button>
+</div>
+<div class="card">
+    <div class="poster">⭐</div>
+    <h3>Akashamlo Oka Tara</h3>
+    <p>Drama | Telugu</p>
+    <button onclick="book('Akashamlo Oka Tara')">
+        Book Now
+    </button>
+</div>
+<div class="card">
+    <div class="poster">🦸</div>
+    <h3>Avengers: Doomsday</h3>
+    <p>Action | Sci-Fi</p>
+    <button onclick="book('Avengers: Doomsday')">
+        Book Now
+    </button>
+</div>
+<div class="card">
+    <div class="poster">🎬</div>
+    <h3>Scene</h3>
+    <p>Drama | Thriller</p>
+    <button onclick="book('Scene')">
+        Book Now
+    </button>
+</div>
+<div class="card">
+    <div class="poster">🎭</div>
+    <h3>Eetha</h3>
+    <p>Drama | Telugu</p>
+    <button onclick="book('Eetha')">
+        Book Now
+    </button>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Movie Magic</p>
+<p>Enjoy Your Movie Experience!</p>
+</footer>
+
+<script>
+function loginUser(event) {
+  event.preventDefault();
+  alert("Welcome to Movie Magic!");
+}
+
+function registerUser(event) {
+  event.preventDefault();
+  alert("Registration Successful!");
+}
+
+function showRegister() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("register").style.display = "block";
+}function book(movie) {
+  document.getElementById("movieDetails").style.display = "block";
+
+  document.getElementById("detailTitle").innerText = movie;
+
+  document.getElementById("detailGenre").innerText =
+    "Genre: Entertainment";
+
+  document.getElementById("detailDuration").innerText =
+    "Duration: 2 hours";
+
+  document.getElementById("detailDescription").innerText =
+    "Enjoy watching " + movie + " at Movie Magic!";
+
+  document.getElementById("movieDetails").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function bookTickets() {
+  alert("Proceeding to ticket booking!");
+}
+function bookTickets() {
+  document.getElementById("theatreSection").style.display = "block";
+
+  document.getElementById("theatreSection").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+let selectedSeats = [];
+let ticketPrice = 150;
+
+function continueToSeats() {
+  let city = document.getElementById("city").value;
+  let theatre = document.getElementById("theatre").value;
+  let date = document.getElementById("showDate").value;
+  let time = document.getElementById("showTime").value;
+
+  if (!city || !theatre || !date || !time) {
+    alert("Please select all details!");
+    return;
+  }
+
+  document.getElementById("seatSection").style.display = "block";
+
+  document.getElementById("seatSection").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function toggleSeat(seat) {
+  let name = seat.innerText;
+
+  if (selectedSeats.includes(name)) {
+    selectedSeats = selectedSeats.filter(s => s !== name);
+    seat.classList.remove("selected");
+  } else {
+    selectedSeats.push(name);
+    seat.classList.add("selected");
+  }
+
+  document.getElementById("selectedSeats").innerText =
+    selectedSeats.join(", ") || "None";
+
+  document.getElementById("totalPrice").innerText =
+    selectedSeats.length * ticketPrice;
+}
+
+function confirmBooking() {
+
+  if (selectedSeats.length === 0) {
+    alert("Please select at least one seat!");
+    return;
+  }
+
+  let city = document.getElementById("city").value;
+  let theatre = document.getElementById("theatre").value;
+  let date = document.getElementById("showDate").value;
+  let time = document.getElementById("showTime").value;
+
+  let movie = document.getElementById("detailTitle").innerText;
+
+  let total = selectedSeats.length * ticketPrice;
+
+  let bookingID = "MM" + Date.now().toString().slice(-6);
+
+  document.getElementById("bookingId").innerText = bookingID;
+  document.getElementById("ticketMovie").innerText = movie;
+  document.getElementById("ticketCity").innerText = city;
+  document.getElementById("ticketTheatre").innerText = theatre;
+  document.getElementById("ticketDate").innerText = date;
+  document.getElementById("ticketTime").innerText = time;
+  document.getElementById("ticketSeats").innerText = selectedSeats.join(", ");
+  document.getElementById("ticketPrice").innerText = total;
+
+  document.getElementById("confirmationSection").style.display = "block";
+
+  document.getElementById("confirmationSection").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  alert("Your Movie Magic booking is successful!");
+}
+let adminMovies = [];
+
+function addMovie() {
+  let name = document.getElementById("movieName").value;
+  let genre = document.getElementById("movieGenre").value;
+  let duration = document.getElementById("movieDuration").value;
+
+  if (!name || !genre || !duration) {
+    alert("Please enter all movie details!");
+    return;
+  }
+
+  adminMovies.push({
+    name: name,
+    genre: genre,
+    duration: duration
+  });
+
+  document.getElementById("movieName").value = "";
+  document.getElementById("movieGenre").value = "";
+  document.getElementById("movieDuration").value = "";
+
+  displayAdminMovies();
+
+  alert("Movie added successfully!");
+}
+
+function displayAdminMovies() {
+  let list = document.getElementById("adminMovieList");
+
+  list.innerHTML = "";
+
+  adminMovies.forEach((movie, index) => {
+    list.innerHTML += `
+      <div class="admin-movie">
+        <h3>${movie.name}</h3>
+        <p>Genre: ${movie.genre}</p>
+        <p>Duration: ${movie.duration}</p>
+        <button onclick="deleteMovie(${index})">
+          Delete Movie
+        </button>
+      </div>
+    `;
+  });
+}
+
+function deleteMovie(index) {
+  adminMovies.splice(index, 1);
+  displayAdminMovies();
+  alert("Movie deleted successfully!");
+}
+function showAdmin() {
+  document.getElementById("adminSection").style.display = "block";
+
+  document.getElementById("adminSection").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+<div id="login" class="login-box">
+  <h2>Welcome Back!</h2>
+  <h3>Movie Magic Login</h3>
+
+  <form onsubmit="loginUser(event)">
+    <input type="email" placeholder="Enter Email" required>
+
+    <input type="password" placeholder="Enter Password" required>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p>Don't have an account?</p>
+  <button onclick="showRegister()">Register</button>
+</div>
+
+<div id="register" class="login-box" style="display:none;">
+  <h2>Create Account</h2>
+
+  <form onsubmit="registerUser(event)">
+    <input type="text" placeholder="Full Name" required>
+
+    <input type="email" placeholder="Email" required>
+
+    <input type="password" placeholder="Create Password" required>
+
+    <button type="submit">Register</button>
+  </form>
+</div>
+<section id="theatreSection" class="movie-details">
+
+  <h2>Select Your Theatre</h2>
+
+  <label>Select City</label>
+  <select id="city">
+    <option value="">Choose City</option>
+    <option>Hyderabad</option>
+    <option>Kadapa</option>
+    <option>Bangalore</option>
+  </select>
+
+  <br><br>
+
+  <label>Select Theatre</label>
+  <select id="theatre">
+    <option value="">Choose Theatre</option>
+    <option>Movie Magic Cinemas</option>
+    <option>Grand Cinema</option>
+    <option>Galaxy Multiplex</option>
+  </select>
+
+  <br><br>
+
+  <label>Select Date</label>
+  <input type="date" id="showDate">
+
+  <br><br>
+
+  <label>Select Showtime</label>
+  <select id="showTime">
+    <option value="">Choose Showtime</option>
+    <option>10:00 AM</option>
+    <option>1:30 PM</option>
+    <option>4:30 PM</option>
+    <option>7:30 PM</option>
+  </select>
+
+  <br><br>
+
+  <button onclick="continueToSeats()">
+    Continue to Seats
+  </button>
+
+</section>
+<section id="seatSection" class="movie-details" style="display:none;">
+
+  <h2>Select Your Seats</h2>
+  <p>Screen This Way</p>
+
+  <div class="screen">SCREEN</div>
+
+  <div class="seat-container">
+    <button class="seat" onclick="toggleSeat(this)">A1</button>
+    <button class="seat" onclick="toggleSeat(this)">A2</button>
+    <button class="seat booked" disabled>A3</button>
+    <button class="seat" onclick="toggleSeat(this)">A4</button>
+    <button class="seat" onclick="toggleSeat(this)">A5</button>
+
+    <button class="seat" onclick="toggleSeat(this)">B1</button>
+    <button class="seat" onclick="toggleSeat(this)">B2</button>
+    <button class="seat" onclick="toggleSeat(this)">B3</button>
+    <button class="seat booked" disabled>B4</button>
+    <button class="seat" onclick="toggleSeat(this)">B5</button>
+
+    <button class="seat" onclick="toggleSeat(this)">C1</button>
+    <button class="seat" onclick="toggleSeat(this)">C2</button>
+    <button class="seat" onclick="toggleSeat(this)">C3</button>
+    <button class="seat" onclick="toggleSeat(this)">C4</button>
+    <button class="seat" onclick="toggleSeat(this)">C5</button>
+
+    <!-- Row D -->
+<button class="seat" onclick="toggleSeat(this)">D1</button>
+<button class="seat" onclick="toggleSeat(this)">D2</button>
+<button class="seat" onclick="toggleSeat(this)">D3</button>
+<button class="seat" onclick="toggleSeat(this)">D4</button>
+<button class="seat" onclick="toggleSeat(this)">D5</button>
+
+<!-- Row E -->
+<button class="seat" onclick="toggleSeat(this)">E1</button>
+<button class="seat" onclick="toggleSeat(this)">E2</button>
+<button class="seat" onclick="toggleSeat(this)">E3</button>
+<button class="seat" onclick="toggleSeat(this)">E4</button>
+<button class="seat" onclick="toggleSeat(this)">E5</button>
+
+<!-- Row F -->
+<button class="seat" onclick="toggleSeat(this)">F1</button>
+<button class="seat" onclick="toggleSeat(this)">F2</button>
+<button class="seat booked" disabled>F3</button>
+<button class="seat" onclick="toggleSeat(this)">F4</button>
+<button class="seat" onclick="toggleSeat(this)">F5</button>
+  </div>
+
+  <p>
+    <span style="color:green">■</span> Available
+    <span style="color:red">■</span> Selected
+    <span style="color:gray">■</span> Booked
+  </p>
+
+  <h3>Booking Summary</h3>
+
+  <p>Selected Seats: <span id="selectedSeats">None</span></p>
+
+  <p>Total Price: ₹<span id="totalPrice">0</span></p>
+
+  <button onclick="confirmBooking()">Confirm Seats</button>
+
+</section>
+<section id="confirmationSection" class="movie-details"
+         style="display:none;">
+
+  <h2>🎉 Booking Successful!</h2>
+
+  <h3>Movie Magic E-Ticket</h3>
+
+  <p>Booking ID: <span id="bookingId"></span></p>
+
+  <p>Movie: <span id="ticketMovie"></span></p>
+
+  <p>City: <span id="ticketCity"></span></p>
+
+  <p>Theatre: <span id="ticketTheatre"></span></p>
+
+  <p>Date: <span id="ticketDate"></span></p>
+
+  <p>Showtime: <span id="ticketTime"></span></p>
+
+  <p>Seats: <span id="ticketSeats"></span></p>
+
+  <h3>Total Amount: ₹<span id="ticketPrice"></span></h3>
+
+  <button onclick="window.print()">Download / Print Ticket</button>
+
+</section>
+<section id="adminSection" class="movie-details">
+
+  <h2>🎬 Admin Dashboard</h2>
+
+  <h3>Add New Movie</h3>
+
+  <input type="text" id="movieName"
+         placeholder="Enter Movie Name">
+
+  <input type="text" id="movieGenre"
+         placeholder="Enter Movie Genre">
+
+  <input type="text" id="movieDuration"
+         placeholder="Enter Duration">
+
+  <button onclick="addMovie()">Add Movie</button>
+
+  <h3>Manage Movies</h3>
+
+  <div id="adminMovieList"></div>
+
+</section>
+
+</body>
+<section id="movieDetails" class="movie-details">
+  <h2 id="detailTitle">Movie Name</h2>
+
+  <p id="detailGenre">Genre: Action</p>
+
+  <p id="detailDuration">Duration: 2 hours</p>
+
+  <p id="detailDescription">
+    Enjoy your favourite movie at Movie Magic!
+  </p>
+
+  <button onclick="bookTickets()">Book Tickets</button>
+</section>
+</html>
